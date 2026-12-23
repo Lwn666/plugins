@@ -1,0 +1,44 @@
+name: Sync Plugins from loon-plugins
+
+on:
+  schedule:
+    # 每 6 小时自动巡检一次 Lwn666/loon-plugins 里的 .plugin 文件
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sync-plugins]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Scan loon-plugins and rebuild plugins.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_OWNER: Lwn666
+          GITHUB_REPO: loon-plugins
+          GITHUB_BRANCH: main
+        run: node scripts/sync-plugins.mjs
+
+      - name: Commit updated plugin index
+        run: |
+          if git diff --quiet data/plugins.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/plugins.json
+          git commit -m "chore: sync plugin catalog"
+          git push
