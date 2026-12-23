@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T12:44:34Z",
+  "generatedAt": "2026-12-23T14:01:54Z",
   "owner": "Lwn666",
   "site": "https://lwn666.github.io/plugins/",
   "count": 16,
@@ -965,13 +965,13 @@
       "name": "中国移动签到（自动获取CK）",
       "desc": "中国移动 App 每日自动签到并领取累计签到奖励。打开中国移动 App 签到页自动捕获登录凭证 无需手填",
       "author": "Lwn666",
-      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/cmcc.png",
+      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/cmcc-signin.png",
       "tag": "签到,中国移动,工具",
       "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/cmcc-signin/README.md",
       "loonVersion": "3.5.1(983)",
       "appVersion": "",
       "original": "",
-      "updatedAt": "2026-12-23T01:09:26Z",
+      "updatedAt": "2026-12-23T14:01:23Z",
       "tgPostUrl": "",
       "clients": [
         "loon"
