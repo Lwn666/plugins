@@ -1,9 +1,82 @@
 {
-  "generatedAt": "2026-12-23T12:38:51Z",
+  "generatedAt": "2026-12-23T12:44:34Z",
   "owner": "Lwn666",
   "site": "https://lwn666.github.io/plugins/",
   "count": 16,
   "plugins": [
+    {
+      "id": "satomi-signin",
+      "repo": "loon-plugins",
+      "folder": "satomi-signin",
+      "repoUrl": "https://github.com/Lwn666/loon-plugins",
+      "branch": "main",
+      "name": "暗夜东京自动签到",
+      "desc": "每日自动签到+可选抽奖 打开站点自动捕获Cookie",
+      "author": "Lwn666",
+      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/satomi.png",
+      "tag": "签到,社区,工具",
+      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/satomi-signin/README.md",
+      "loonVersion": "3.5.1(983)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2026-12-23T01:09:26Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/satomi-signin/satomi-signin.plugin",
+        "surge": null,
+        "qx": null,
+        "list": null
+      },
+      "files": [
+        "README.md",
+        "satomi-capture.js",
+        "satomi-signin.js",
+        "satomi-signin.plugin"
+      ],
+      "arguments": [
+        {
+          "key": "CRONEXP",
+          "type": "input",
+          "default": "\"0 8 * * *\"",
+          "tag": "签到时间",
+          "desc": "默认每天08:00执行 可自行更改"
+        },
+        {
+          "key": "CAPTURE_ENABLE",
+          "type": "switch",
+          "default": "true",
+          "tag": "凭证自动捕获",
+          "desc": "打开站点时自动更新Cookie"
+        },
+        {
+          "key": "NOTICE",
+          "type": "switch",
+          "default": "true",
+          "tag": "捕获时通知",
+          "desc": "凭证更新时发送通知"
+        },
+        {
+          "key": "AUTO_LOTTERY",
+          "type": "switch",
+          "default": "false",
+          "tag": "自动抽奖",
+          "desc": "签到后自动抽奖 需大于等于50探花币且有库存"
+        },
+        {
+          "key": "DEBUG",
+          "type": "switch",
+          "default": "false",
+          "tag": "调试模式",
+          "desc": "输出详细日志到Loon控制台"
+        }
+      ],
+      "mitm": [
+        "satomi.cc"
+      ]
+    },
     {
       "id": "agentrouter-signin",
       "repo": "loon-plugins",
@@ -75,194 +148,6 @@
       "mitm": []
     },
     {
-      "id": "cmcc-ad-clean",
-      "repo": "loon-plugins",
-      "folder": "cmcc-ad-clean",
-      "repoUrl": "https://github.com/Lwn666/loon-plugins",
-      "branch": "main",
-      "name": "中国移动 App 净化",
-      "desc": "去除中国移动 App 开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词",
-      "author": "Lwn666",
-      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/cmcc-ad-clean.png",
-      "tag": "去广告,中国移动,净化",
-      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/cmcc-ad-clean/README.md",
-      "loonVersion": "3.5.1(983)",
-      "appVersion": "",
-      "original": "",
-      "updatedAt": "2026-12-22T22:35:09Z",
-      "tgPostUrl": "",
-      "clients": [
-        "loon"
-      ],
-      "urls": {
-        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/cmcc-ad-clean/cmcc-ad-clean.plugin",
-        "surge": null,
-        "qx": null,
-        "list": null
-      },
-      "files": [
-        "README.md",
-        "cmcc-ad-clean.js",
-        "cmcc-ad-clean.plugin"
-      ],
-      "arguments": [],
-      "mitm": [
-        "client.app.coc.10086.cn",
-        "res.app.coc.10086.cn"
-      ]
-    },
-    {
-      "id": "cmcc-signin",
-      "repo": "loon-plugins",
-      "folder": "cmcc-signin",
-      "repoUrl": "https://github.com/Lwn666/loon-plugins",
-      "branch": "main",
-      "name": "中国移动签到（自动获取CK）",
-      "desc": "中国移动 App 每日自动签到并领取累计签到奖励。打开中国移动 App 签到页自动捕获登录凭证 无需手填",
-      "author": "Lwn666",
-      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/cmcc.png",
-      "tag": "签到,中国移动,工具",
-      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/cmcc-signin/README.md",
-      "loonVersion": "3.5.1(983)",
-      "appVersion": "",
-      "original": "",
-      "updatedAt": "2026-12-23T01:09:26Z",
-      "tgPostUrl": "",
-      "clients": [
-        "loon"
-      ],
-      "urls": {
-        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/cmcc-signin/cmcc-signin.plugin",
-        "surge": null,
-        "qx": null,
-        "list": null
-      },
-      "files": [
-        "README.md",
-        "cmcc-signin.js",
-        "cmcc-signin.plugin",
-        "mock-test.js"
-      ],
-      "arguments": [
-        {
-          "key": "CAPTURE_ENABLE",
-          "type": "switch",
-          "default": "true",
-          "tag": "自动捕获CK",
-          "desc": "打开中国移动App签到页时自动更新登录凭证"
-        },
-        {
-          "key": "NOTICE",
-          "type": "switch",
-          "default": "true",
-          "tag": "推送通知",
-          "desc": "关闭后只写日志不推送通知"
-        },
-        {
-          "key": "AWARD_ENABLE",
-          "type": "switch",
-          "default": "true",
-          "tag": "自动领奖",
-          "desc": "签到后自动领取可领的累计签到奖励"
-        },
-        {
-          "key": "DEBUG",
-          "type": "switch",
-          "default": "false",
-          "tag": "调试模式",
-          "desc": "输出请求与响应详情到Loon控制台"
-        },
-        {
-          "key": "CRONEXP",
-          "type": "input",
-          "default": "\"5 8 * * *\"",
-          "tag": "执行时间",
-          "desc": "默认每天08:05执行 可自行更改"
-        }
-      ],
-      "mitm": [
-        "wx.10086.cn",
-        "client.app.coc.10086.cn"
-      ]
-    },
-    {
-      "id": "smzdm-signin",
-      "repo": "loon-plugins",
-      "folder": "smzdm-signin",
-      "repoUrl": "https://github.com/Lwn666/loon-plugins",
-      "branch": "main",
-      "name": "什么值得买 每日签到",
-      "desc": "什么值得买（SMZDM）每日自动签到。打开 App 自动捕获 Cookie，无需手动填写；每天定时签到并推送结果，支持多账号与手动触发。",
-      "author": "Lwn666",
-      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/smzdm.png",
-      "tag": "签到,什么值得买,SMZDM",
-      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/smzdm-signin/README.md",
-      "loonVersion": "3.5.1(983)",
-      "appVersion": "",
-      "original": "",
-      "updatedAt": "2026-12-23T01:09:26Z",
-      "tgPostUrl": "",
-      "clients": [
-        "loon"
-      ],
-      "urls": {
-        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/smzdm-signin/smzdm-signin.plugin",
-        "surge": null,
-        "qx": null,
-        "list": null
-      },
-      "files": [
-        "README.md",
-        "selftest-harness.js",
-        "selftest.js",
-        "smzdm-capture.js",
-        "smzdm-signin.js",
-        "smzdm-signin.plugin"
-      ],
-      "arguments": [
-        {
-          "key": "auto_cookie",
-          "type": "switch",
-          "default": "true",
-          "tag": "自动捕获Cookie",
-          "desc": "打开什么值得买App时自动更新Cookie"
-        },
-        {
-          "key": "cookie",
-          "type": "input",
-          "default": "\"\"",
-          "tag": "手动Cookie(可选)",
-          "desc": "抓包 Cookie 整段粘贴，或只填 sess 的值；多账号换行分隔"
-        },
-        {
-          "key": "cron_expr",
-          "type": "input",
-          "default": "\"10 8 * * *\"",
-          "tag": "签到时间",
-          "desc": "默认每天 08:10，可改成任意 cron 表达式"
-        },
-        {
-          "key": "force",
-          "type": "switch",
-          "default": "false",
-          "tag": "忽略本机记录",
-          "desc": "开启后即使本机记过今日已签也会再请求一次"
-        },
-        {
-          "key": "debug",
-          "type": "switch",
-          "default": "false",
-          "tag": "调试日志",
-          "desc": "输出详细日志"
-        }
-      ],
-      "mitm": [
-        "www.smzdm.com",
-        "user-api.smzdm.com",
-        "zhiyou.smzdm.com"
-      ]
-    },
-    {
       "id": "paywall-unlock",
       "repo": "loon-plugins",
       "folder": "paywall",
@@ -311,6 +196,81 @@
       ],
       "mitm": [
         "microfilm.good-wesee.com"
+      ]
+    },
+    {
+      "id": "pdd-signin",
+      "repo": "loon-plugins",
+      "folder": "pdd-signin",
+      "repoUrl": "https://github.com/Lwn666/loon-plugins",
+      "branch": "main",
+      "name": "拼多多打卡（自动获取CK）",
+      "desc": "拼多多每日自动打卡并自动获取CK 另含消费券点亮任务。打开拼多多或百亿补贴页面自动捕获登录凭证 无需手填",
+      "author": "Lwn666",
+      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/pdd.png",
+      "tag": "签到,拼多多,工具",
+      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/pdd-signin/README.md",
+      "loonVersion": "3.5.1(983)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2026-12-23T01:09:26Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/pdd-signin/pdd-signin.plugin",
+        "surge": null,
+        "qx": null,
+        "list": null
+      },
+      "files": [
+        "README.md",
+        "mock-test.js",
+        "pdd-signin.plugin",
+        "pdddk.js"
+      ],
+      "arguments": [
+        {
+          "key": "CAPTURE_ENABLE",
+          "type": "switch",
+          "default": "true",
+          "tag": "自动捕获CK",
+          "desc": "打开拼多多App时自动更新登录凭证"
+        },
+        {
+          "key": "NOTICE",
+          "type": "switch",
+          "default": "true",
+          "tag": "推送通知",
+          "desc": "关闭后只写日志不推送通知"
+        },
+        {
+          "key": "LIGHT_ENABLE",
+          "type": "switch",
+          "default": "true",
+          "tag": "消费券点亮",
+          "desc": "打卡后执行百亿补贴消费券点亮任务"
+        },
+        {
+          "key": "DEBUG",
+          "type": "switch",
+          "default": "false",
+          "tag": "调试模式",
+          "desc": "输出请求与响应详情到Loon控制台"
+        },
+        {
+          "key": "CRONEXP",
+          "type": "input",
+          "default": "\"18 8 * * *\"",
+          "tag": "执行时间",
+          "desc": "默认每天08:18执行 可自行更改"
+        }
+      ],
+      "mitm": [
+        "m.pinduoduo.net",
+        "api.pinduoduo.com",
+        "mobile.yangkeduo.com"
       ]
     },
     {
@@ -573,6 +533,83 @@
       ]
     },
     {
+      "id": "smzdm-signin",
+      "repo": "loon-plugins",
+      "folder": "smzdm-signin",
+      "repoUrl": "https://github.com/Lwn666/loon-plugins",
+      "branch": "main",
+      "name": "什么值得买 每日签到",
+      "desc": "什么值得买（SMZDM）每日自动签到。打开 App 自动捕获 Cookie，无需手动填写；每天定时签到并推送结果，支持多账号与手动触发。",
+      "author": "Lwn666",
+      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/smzdm.png",
+      "tag": "签到,什么值得买,SMZDM",
+      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/smzdm-signin/README.md",
+      "loonVersion": "3.5.1(983)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2026-12-23T01:09:26Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/smzdm-signin/smzdm-signin.plugin",
+        "surge": null,
+        "qx": null,
+        "list": null
+      },
+      "files": [
+        "README.md",
+        "selftest-harness.js",
+        "selftest.js",
+        "smzdm-capture.js",
+        "smzdm-signin.js",
+        "smzdm-signin.plugin"
+      ],
+      "arguments": [
+        {
+          "key": "auto_cookie",
+          "type": "switch",
+          "default": "true",
+          "tag": "自动捕获Cookie",
+          "desc": "打开什么值得买App时自动更新Cookie"
+        },
+        {
+          "key": "cookie",
+          "type": "input",
+          "default": "\"\"",
+          "tag": "手动Cookie(可选)",
+          "desc": "抓包 Cookie 整段粘贴，或只填 sess 的值；多账号换行分隔"
+        },
+        {
+          "key": "cron_expr",
+          "type": "input",
+          "default": "\"10 8 * * *\"",
+          "tag": "签到时间",
+          "desc": "默认每天 08:10，可改成任意 cron 表达式"
+        },
+        {
+          "key": "force",
+          "type": "switch",
+          "default": "false",
+          "tag": "忽略本机记录",
+          "desc": "开启后即使本机记过今日已签也会再请求一次"
+        },
+        {
+          "key": "debug",
+          "type": "switch",
+          "default": "false",
+          "tag": "调试日志",
+          "desc": "输出详细日志"
+        }
+      ],
+      "mitm": [
+        "www.smzdm.com",
+        "user-api.smzdm.com",
+        "zhiyou.smzdm.com"
+      ]
+    },
+    {
       "id": "seekai-signin",
       "repo": "loon-plugins",
       "folder": "seekai-signin",
@@ -652,17 +689,17 @@
       ]
     },
     {
-      "id": "ying-signin",
+      "id": "taotu-scratch",
       "repo": "loon-plugins",
-      "folder": "ying-signin",
+      "folder": "taotu-scratch",
       "repoUrl": "https://github.com/Lwn666/loon-plugins",
       "branch": "main",
-      "name": "Ying 签到与积分续期",
-      "desc": "账号密码登录 每日签到 积分会员续期；无需 MITM；本地缓存会话；兑换不确定时阻止重复扣费",
+      "name": "淘图社区 签到+自动续期",
+      "desc": "EmbyPulse 社区（ue2.taotu.ink）每日自动签到；会员剩余天数不足时自动用积分兑换月卡续期；站点开启刮刮乐时可一并自动刮。账号密码只存手机端。",
       "author": "Lwn666",
-      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/ying.png",
+      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/taotu.png",
       "tag": "签到",
-      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/ying-signin/README.md",
+      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/taotu-scratch/README.md",
       "loonVersion": "3.5.1(983)",
       "appVersion": "",
       "original": "",
@@ -672,45 +709,65 @@
         "loon"
       ],
       "urls": {
-        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/ying-signin/ying-signin.plugin",
+        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/taotu-scratch/taotu-scratch.plugin",
         "surge": null,
         "qx": null,
         "list": null
       },
       "files": [
         "README.md",
-        "test.js",
-        "ying-signin.js",
-        "ying-signin.plugin"
+        "taotu-scratch.js",
+        "taotu-scratch.plugin"
       ],
       "arguments": [
         {
           "key": "USERNAME",
           "type": "input",
-          "default": "\"\"",
+          "default": "\"kkpkkp\"",
           "tag": "账号",
-          "desc": "仅在本机填写账号或邮箱"
+          "desc": "Emby 社区账号"
         },
         {
           "key": "PASSWORD",
           "type": "input",
           "default": "\"\"",
           "tag": "密码",
-          "desc": "仅在本机填写密码 请勿分享填写后的配置"
+          "desc": "必填 账号密码只存本机"
         },
         {
-          "key": "AUTO_RENEW",
+          "key": "RENEW",
           "type": "switch",
           "default": "true",
-          "tag": "自动积分续期",
-          "desc": "剩余不足30天且满足积分条件时兑换会员天数"
+          "tag": "自动续期",
+          "desc": "会员剩余天数不足时自动用积分兑换月卡"
+        },
+        {
+          "key": "RENEW_DAYS",
+          "type": "input",
+          "default": "30",
+          "tag": "续期阈值",
+          "desc": "剩余天数≤该值时触发 默认30"
+        },
+        {
+          "key": "MAXCARDS",
+          "type": "input",
+          "default": "0",
+          "tag": "刮刮乐张数",
+          "desc": "0=不刮（站点未开启时也会跳过）"
+        },
+        {
+          "key": "NOTIFY",
+          "type": "switch",
+          "default": "true",
+          "tag": "结果通知",
+          "desc": "关闭后只在日志记录"
         },
         {
           "key": "CRONEXP",
           "type": "input",
-          "default": "\"10 8 * * *\"",
-          "tag": "定时计划",
-          "desc": "默认每天08:10执行 使用设备本地时区"
+          "default": "\"5 8 * * *\"",
+          "tag": "执行时间",
+          "desc": "默认每天08:05"
         }
       ],
       "mitm": []
@@ -799,17 +856,17 @@
       "mitm": []
     },
     {
-      "id": "pdd-signin",
+      "id": "ying-signin",
       "repo": "loon-plugins",
-      "folder": "pdd-signin",
+      "folder": "ying-signin",
       "repoUrl": "https://github.com/Lwn666/loon-plugins",
       "branch": "main",
-      "name": "拼多多打卡（自动获取CK）",
-      "desc": "拼多多每日自动打卡并自动获取CK 另含消费券点亮任务。打开拼多多或百亿补贴页面自动捕获登录凭证 无需手填",
+      "name": "Ying 签到与积分续期",
+      "desc": "账号密码登录 每日签到 积分会员续期；无需 MITM；本地缓存会话；兑换不确定时阻止重复扣费",
       "author": "Lwn666",
-      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/pdd.png",
-      "tag": "签到,拼多多,工具",
-      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/pdd-signin/README.md",
+      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/ying.png",
+      "tag": "签到",
+      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/ying-signin/README.md",
       "loonVersion": "3.5.1(983)",
       "appVersion": "",
       "original": "",
@@ -819,16 +876,117 @@
         "loon"
       ],
       "urls": {
-        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/pdd-signin/pdd-signin.plugin",
+        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/ying-signin/ying-signin.plugin",
         "surge": null,
         "qx": null,
         "list": null
       },
       "files": [
         "README.md",
-        "mock-test.js",
-        "pdd-signin.plugin",
-        "pdddk.js"
+        "test.js",
+        "ying-signin.js",
+        "ying-signin.plugin"
+      ],
+      "arguments": [
+        {
+          "key": "USERNAME",
+          "type": "input",
+          "default": "\"\"",
+          "tag": "账号",
+          "desc": "仅在本机填写账号或邮箱"
+        },
+        {
+          "key": "PASSWORD",
+          "type": "input",
+          "default": "\"\"",
+          "tag": "密码",
+          "desc": "仅在本机填写密码 请勿分享填写后的配置"
+        },
+        {
+          "key": "AUTO_RENEW",
+          "type": "switch",
+          "default": "true",
+          "tag": "自动积分续期",
+          "desc": "剩余不足30天且满足积分条件时兑换会员天数"
+        },
+        {
+          "key": "CRONEXP",
+          "type": "input",
+          "default": "\"10 8 * * *\"",
+          "tag": "定时计划",
+          "desc": "默认每天08:10执行 使用设备本地时区"
+        }
+      ],
+      "mitm": []
+    },
+    {
+      "id": "cmcc-ad-clean",
+      "repo": "loon-plugins",
+      "folder": "cmcc-ad-clean",
+      "repoUrl": "https://github.com/Lwn666/loon-plugins",
+      "branch": "main",
+      "name": "中国移动 App 净化",
+      "desc": "去除中国移动 App 开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词",
+      "author": "Lwn666",
+      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/cmcc-ad-clean.png",
+      "tag": "去广告,中国移动,净化",
+      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/cmcc-ad-clean/README.md",
+      "loonVersion": "3.5.1(983)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2026-12-22T22:35:09Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/cmcc-ad-clean/cmcc-ad-clean.plugin",
+        "surge": null,
+        "qx": null,
+        "list": null
+      },
+      "files": [
+        "README.md",
+        "cmcc-ad-clean.js",
+        "cmcc-ad-clean.plugin"
+      ],
+      "arguments": [],
+      "mitm": [
+        "client.app.coc.10086.cn",
+        "res.app.coc.10086.cn"
+      ]
+    },
+    {
+      "id": "cmcc-signin",
+      "repo": "loon-plugins",
+      "folder": "cmcc-signin",
+      "repoUrl": "https://github.com/Lwn666/loon-plugins",
+      "branch": "main",
+      "name": "中国移动签到（自动获取CK）",
+      "desc": "中国移动 App 每日自动签到并领取累计签到奖励。打开中国移动 App 签到页自动捕获登录凭证 无需手填",
+      "author": "Lwn666",
+      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/cmcc.png",
+      "tag": "签到,中国移动,工具",
+      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/cmcc-signin/README.md",
+      "loonVersion": "3.5.1(983)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2026-12-23T01:09:26Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/cmcc-signin/cmcc-signin.plugin",
+        "surge": null,
+        "qx": null,
+        "list": null
+      },
+      "files": [
+        "README.md",
+        "cmcc-signin.js",
+        "cmcc-signin.plugin",
+        "mock-test.js"
       ],
       "arguments": [
         {
@@ -836,7 +994,7 @@
           "type": "switch",
           "default": "true",
           "tag": "自动捕获CK",
-          "desc": "打开拼多多App时自动更新登录凭证"
+          "desc": "打开中国移动App签到页时自动更新登录凭证"
         },
         {
           "key": "NOTICE",
@@ -846,11 +1004,11 @@
           "desc": "关闭后只写日志不推送通知"
         },
         {
-          "key": "LIGHT_ENABLE",
+          "key": "AWARD_ENABLE",
           "type": "switch",
           "default": "true",
-          "tag": "消费券点亮",
-          "desc": "打卡后执行百亿补贴消费券点亮任务"
+          "tag": "自动领奖",
+          "desc": "签到后自动领取可领的累计签到奖励"
         },
         {
           "key": "DEBUG",
@@ -862,173 +1020,15 @@
         {
           "key": "CRONEXP",
           "type": "input",
-          "default": "\"18 8 * * *\"",
-          "tag": "执行时间",
-          "desc": "默认每天08:18执行 可自行更改"
-        }
-      ],
-      "mitm": [
-        "m.pinduoduo.net",
-        "api.pinduoduo.com",
-        "mobile.yangkeduo.com"
-      ]
-    },
-    {
-      "id": "satomi-signin",
-      "repo": "loon-plugins",
-      "folder": "satomi-signin",
-      "repoUrl": "https://github.com/Lwn666/loon-plugins",
-      "branch": "main",
-      "name": "暗夜东京自动签到",
-      "desc": "每日自动签到+可选抽奖 打开站点自动捕获Cookie",
-      "author": "Lwn666",
-      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/satomi.png",
-      "tag": "签到,社区,工具",
-      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/satomi-signin/README.md",
-      "loonVersion": "3.5.1(983)",
-      "appVersion": "",
-      "original": "",
-      "updatedAt": "2026-12-23T01:09:26Z",
-      "tgPostUrl": "",
-      "clients": [
-        "loon"
-      ],
-      "urls": {
-        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/satomi-signin/satomi-signin.plugin",
-        "surge": null,
-        "qx": null,
-        "list": null
-      },
-      "files": [
-        "README.md",
-        "satomi-capture.js",
-        "satomi-signin.js",
-        "satomi-signin.plugin"
-      ],
-      "arguments": [
-        {
-          "key": "CRONEXP",
-          "type": "input",
-          "default": "\"0 8 * * *\"",
-          "tag": "签到时间",
-          "desc": "默认每天08:00执行 可自行更改"
-        },
-        {
-          "key": "CAPTURE_ENABLE",
-          "type": "switch",
-          "default": "true",
-          "tag": "凭证自动捕获",
-          "desc": "打开站点时自动更新Cookie"
-        },
-        {
-          "key": "NOTICE",
-          "type": "switch",
-          "default": "true",
-          "tag": "捕获时通知",
-          "desc": "凭证更新时发送通知"
-        },
-        {
-          "key": "AUTO_LOTTERY",
-          "type": "switch",
-          "default": "false",
-          "tag": "自动抽奖",
-          "desc": "签到后自动抽奖 需大于等于50探花币且有库存"
-        },
-        {
-          "key": "DEBUG",
-          "type": "switch",
-          "default": "false",
-          "tag": "调试模式",
-          "desc": "输出详细日志到Loon控制台"
-        }
-      ],
-      "mitm": [
-        "satomi.cc"
-      ]
-    },
-    {
-      "id": "taotu-scratch",
-      "repo": "loon-plugins",
-      "folder": "taotu-scratch",
-      "repoUrl": "https://github.com/Lwn666/loon-plugins",
-      "branch": "main",
-      "name": "淘图社区 签到+自动续期",
-      "desc": "EmbyPulse 社区（ue2.taotu.ink）每日自动签到；会员剩余天数不足时自动用积分兑换月卡续期；站点开启刮刮乐时可一并自动刮。账号密码只存手机端。",
-      "author": "Lwn666",
-      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/taotu.png",
-      "tag": "签到",
-      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/taotu-scratch/README.md",
-      "loonVersion": "3.5.1(983)",
-      "appVersion": "",
-      "original": "",
-      "updatedAt": "2026-12-23T01:09:26Z",
-      "tgPostUrl": "",
-      "clients": [
-        "loon"
-      ],
-      "urls": {
-        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/taotu-scratch/taotu-scratch.plugin",
-        "surge": null,
-        "qx": null,
-        "list": null
-      },
-      "files": [
-        "README.md",
-        "taotu-scratch.js",
-        "taotu-scratch.plugin"
-      ],
-      "arguments": [
-        {
-          "key": "USERNAME",
-          "type": "input",
-          "default": "\"kkpkkp\"",
-          "tag": "账号",
-          "desc": "Emby 社区账号"
-        },
-        {
-          "key": "PASSWORD",
-          "type": "input",
-          "default": "\"\"",
-          "tag": "密码",
-          "desc": "必填 账号密码只存本机"
-        },
-        {
-          "key": "RENEW",
-          "type": "switch",
-          "default": "true",
-          "tag": "自动续期",
-          "desc": "会员剩余天数不足时自动用积分兑换月卡"
-        },
-        {
-          "key": "RENEW_DAYS",
-          "type": "input",
-          "default": "30",
-          "tag": "续期阈值",
-          "desc": "剩余天数≤该值时触发 默认30"
-        },
-        {
-          "key": "MAXCARDS",
-          "type": "input",
-          "default": "0",
-          "tag": "刮刮乐张数",
-          "desc": "0=不刮（站点未开启时也会跳过）"
-        },
-        {
-          "key": "NOTIFY",
-          "type": "switch",
-          "default": "true",
-          "tag": "结果通知",
-          "desc": "关闭后只在日志记录"
-        },
-        {
-          "key": "CRONEXP",
-          "type": "input",
           "default": "\"5 8 * * *\"",
           "tag": "执行时间",
-          "desc": "默认每天08:05"
+          "desc": "默认每天08:05执行 可自行更改"
         }
       ],
-      "mitm": []
+      "mitm": [
+        "wx.10086.cn",
+        "client.app.coc.10086.cn"
+      ]
     },
     {
       "id": "altare-signin",
