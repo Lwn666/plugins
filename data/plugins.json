@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-28T15:22:06Z",
+  "generatedAt": "2026-12-29T01:25:35Z",
   "owner": "Lwn666",
   "site": "https://lwn666.github.io/plugins/",
-  "count": 15,
+  "count": 16,
   "plugins": [
     {
       "id": "satomi-signin",
@@ -954,6 +954,80 @@
       "mitm": [
         "client.app.coc.10086.cn",
         "res.app.coc.10086.cn"
+      ]
+    },
+    {
+      "id": "cmcc-signin",
+      "repo": "loon-plugins",
+      "folder": "cmcc-signin",
+      "repoUrl": "https://github.com/Lwn666/loon-plugins",
+      "branch": "main",
+      "name": "中国移动签到（自动获取CK）",
+      "desc": "中国移动 App 每日自动签到并领取累计签到奖励。打开中国移动 App 签到页自动捕获登录凭证 无需手填",
+      "author": "Lwn666",
+      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/cmcc-app.png",
+      "tag": "签到,中国移动,工具",
+      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/cmcc-signin/README.md",
+      "loonVersion": "3.5.1(983)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2026-12-23T14:05:37Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/cmcc-signin/cmcc-signin.plugin",
+        "surge": null,
+        "qx": null,
+        "list": null
+      },
+      "files": [
+        "README.md",
+        "cmcc-signin.js",
+        "cmcc-signin.plugin",
+        "mock-test.js"
+      ],
+      "arguments": [
+        {
+          "key": "CAPTURE_ENABLE",
+          "type": "switch",
+          "default": "true",
+          "tag": "自动捕获CK",
+          "desc": "打开中国移动App签到页时自动更新登录凭证"
+        },
+        {
+          "key": "NOTICE",
+          "type": "switch",
+          "default": "true",
+          "tag": "推送通知",
+          "desc": "关闭后只写日志不推送通知"
+        },
+        {
+          "key": "AWARD_ENABLE",
+          "type": "switch",
+          "default": "true",
+          "tag": "自动领奖",
+          "desc": "签到后自动领取可领的累计签到奖励"
+        },
+        {
+          "key": "DEBUG",
+          "type": "switch",
+          "default": "false",
+          "tag": "调试模式",
+          "desc": "输出请求与响应详情到Loon控制台"
+        },
+        {
+          "key": "CRONEXP",
+          "type": "input",
+          "default": "\"5 8 * * *\"",
+          "tag": "执行时间",
+          "desc": "默认每天08:05执行 可自行更改"
+        }
+      ],
+      "mitm": [
+        "wx.10086.cn",
+        "client.app.coc.10086.cn"
       ]
     },
     {
