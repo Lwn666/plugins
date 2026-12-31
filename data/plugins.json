@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-29T01:25:35Z",
+  "generatedAt": "2026-12-31T13:47:07Z",
   "owner": "Lwn666",
   "site": "https://lwn666.github.io/plugins/",
-  "count": 16,
+  "count": 17,
   "plugins": [
     {
       "id": "satomi-signin",
@@ -1177,6 +1177,72 @@
       ],
       "mitm": [
         "1a2x.com"
+      ]
+    },
+    {
+      "id": "9key-signin",
+      "repo": "loon-plugins",
+      "folder": "9key-signin",
+      "repoUrl": "https://github.com/Lwn666/loon-plugins",
+      "branch": "main",
+      "name": "9key 每日签到",
+      "desc": "9key.cc 每日免费额度签到：打开站点自动捕获登录令牌 定时自动解滑块签到并推送结果",
+      "author": "Lwn666",
+      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/9key.png",
+      "tag": "签到,9key,工具",
+      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/9key-signin/README.md",
+      "loonVersion": "3.5.1(983)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2026-12-31T09:05:16Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/9key-signin/9key-signin.plugin",
+        "surge": null,
+        "qx": null,
+        "list": null
+      },
+      "files": [
+        "9key-capture.js",
+        "9key-signin.js",
+        "9key-signin.plugin",
+        "README.md"
+      ],
+      "arguments": [
+        {
+          "key": "CRONEXP",
+          "type": "input",
+          "default": "\"5 8 * * *\"",
+          "tag": "签到时间",
+          "desc": "默认每天08:05执行 可自行更改"
+        },
+        {
+          "key": "CAPTURE_ENABLE",
+          "type": "switch",
+          "default": "true",
+          "tag": "凭证自动捕获",
+          "desc": "打开9key.cc时自动更新登录令牌"
+        },
+        {
+          "key": "NOTICE",
+          "type": "switch",
+          "default": "true",
+          "tag": "捕获时通知",
+          "desc": "首次捕获凭证时推送提醒"
+        },
+        {
+          "key": "DEBUG",
+          "type": "switch",
+          "default": "false",
+          "tag": "调试模式",
+          "desc": "输出详细日志"
+        }
+      ],
+      "mitm": [
+        "9key.cc"
       ]
     }
   ]
