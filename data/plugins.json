@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T04:58:06Z",
+  "generatedAt": "2027-01-01T14:22:02Z",
   "owner": "Lwn666",
   "site": "https://lwn666.github.io/plugins/",
   "count": 17,
@@ -1186,7 +1186,7 @@
       "repoUrl": "https://github.com/Lwn666/loon-plugins",
       "branch": "main",
       "name": "9key 每日签到",
-      "desc": "9key.cc 每日免费额度签到：打开站点自动捕获登录令牌 定时自动解滑块签到并推送结果",
+      "desc": "9key.cc 每日免费额度签到：打开站点自动捕获登录令牌 定时自动解滑块签到并推送结果 支持多账号 令牌过期可账号密码自动重新登录",
       "author": "Lwn666",
       "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/9key.png",
       "tag": "签到,9key,工具",
@@ -1194,7 +1194,7 @@
       "loonVersion": "3.5.1(983)",
       "appVersion": "",
       "original": "",
-      "updatedAt": "2026-12-31T09:05:16Z",
+      "updatedAt": "2027-01-01T07:51:07Z",
       "tgPostUrl": "",
       "clients": [
         "loon"
@@ -1231,7 +1231,21 @@
           "type": "switch",
           "default": "true",
           "tag": "捕获时通知",
-          "desc": "首次捕获凭证时推送提醒"
+          "desc": "捕获到新账号时推送提醒"
+        },
+        {
+          "key": "TOKEN",
+          "type": "input",
+          "default": "\"\"",
+          "tag": "手动令牌(可选)",
+          "desc": "自动捕获失效时的兜底 多账号换行分隔"
+        },
+        {
+          "key": "CREDS",
+          "type": "input",
+          "default": "\"\"",
+          "tag": "账号密码(可选)",
+          "desc": "每行「邮箱 密码」令牌过期时自动登录续期 需先关闭两步验证"
         },
         {
           "key": "DEBUG",
