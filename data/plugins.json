@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2027-01-01T14:22:02Z",
+  "generatedAt": "2027-01-02T04:30:17Z",
   "owner": "Lwn666",
   "site": "https://lwn666.github.io/plugins/",
-  "count": 17,
+  "count": 18,
   "plugins": [
     {
       "id": "satomi-signin",
@@ -1257,6 +1257,90 @@
       ],
       "mitm": [
         "9key.cc"
+      ]
+    },
+    {
+      "id": "115-lucky",
+      "repo": "loon-plugins",
+      "folder": "115-lucky",
+      "repoUrl": "https://github.com/Lwn666/loon-plugins",
+      "branch": "main",
+      "name": "115 抽奖报名",
+      "desc": "115生活18周年抽奖（好运天天见 + 老乡星期五）每日自动报名：打开115自动捕获Cookie 定时调用本地求解服务完成阿里云拼图验证并推送结果",
+      "author": "Lwn666",
+      "icon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/icons/115-lucky.png",
+      "tag": "签到,115,抽奖",
+      "homepage": "https://github.com/Lwn666/loon-plugins/blob/main/115-lucky/README.md",
+      "loonVersion": "3.5.1(983)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2027-01-02T03:25:17Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/Lwn666/loon-plugins/main/115-lucky/115-lucky.plugin",
+        "surge": null,
+        "qx": null,
+        "list": null
+      },
+      "files": [
+        "115-capture.js",
+        "115-lucky.js",
+        "115-lucky.plugin",
+        "README.md"
+      ],
+      "arguments": [
+        {
+          "key": "CRONEXP",
+          "type": "input",
+          "default": "\"15 8 * * *\"",
+          "tag": "报名时间",
+          "desc": "默认每天08:15执行 可自行更改"
+        },
+        {
+          "key": "CAPTURE_ENABLE",
+          "type": "switch",
+          "default": "true",
+          "tag": "凭证自动捕获",
+          "desc": "打开115网站时自动更新Cookie"
+        },
+        {
+          "key": "NOTICE",
+          "type": "switch",
+          "default": "true",
+          "tag": "捕获时通知",
+          "desc": "首次捕获登录态时发送通知"
+        },
+        {
+          "key": "SOLVER_URL",
+          "type": "input",
+          "default": "\"http://192.168.31.2:8765\"",
+          "tag": "求解服务地址",
+          "desc": "局域网求解服务地址 形如 http://192.168.31.2:8765"
+        },
+        {
+          "key": "TOKEN",
+          "type": "input",
+          "default": "\"\"",
+          "tag": "求解服务密钥",
+          "desc": "与求解服务端 token 文件一致的共享密钥 可留空"
+        },
+        {
+          "key": "DEBUG",
+          "type": "switch",
+          "default": "false",
+          "tag": "调试模式",
+          "desc": "输出详细日志到Loon控制台"
+        }
+      ],
+      "mitm": [
+        "act.115.com",
+        "webapi.115.com",
+        "passportapi.115.com",
+        "my.115.com",
+        "life.115.com"
       ]
     }
   ]
